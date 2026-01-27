@@ -1,0 +1,50 @@
+{
+  "family": "InfrastructureStackBackendTaskDefinitionC87C2C07",
+  "networkMode": "awsvpc",
+  "taskRoleArn": "arn:aws:iam::211125591589:role/InfrastructureStack-BackendTaskRole65DD5890-xaUnZofLfsbL",
+  "executionRoleArn": "arn:aws:iam::211125591589:role/InfrastructureStack-BackendTaskExecutionRole454CC72-HO5xgYSuQFi6",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "containerDefinitions": [
+    {
+      "name": "uis-go-backend",
+      "image": "211125591589.dkr.ecr.us-east-1.amazonaws.com/uis-go-dev-backend@sha256:a7ff0aa90293d5539636a6765f5ee89270e0b2262d1a7813cfb85f73d59272f6",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "hostPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "AWS_REGION", "value": "us-east-1"},
+        {"name": "APP_ENV", "value": "dev"},
+        {"name": "DATABASE_NAME", "value": "uisgo"},
+        {"name": "DATABASE_HOST", "value": "uis-go-dev-postgres.c5e26oi262lq.us-east-1.rds.amazonaws.com"},
+        {"name": "USER_MOODS_TABLE", "value": "uis-go-dev-user-moods"},
+        {"name": "DATABASE_PORT", "value": "5432"},
+        {"name": "COINS_LEDGER_TABLE", "value": "uis-go-dev-coins-ledger"},
+        {"name": "MEDIA_BUCKET_NAME", "value": "uis-go-dev-211125591589-media"},
+        {"name": "ADMIN_WEB_BASE_URL", "value": "http://uis-go-admin-dev-20251130.s3-website-us-east-1.amazonaws.com"},
+        {"name": "DEEP_LINK_PREFIX", "value": "uisgo://join?code="}
+      ],
+      "secrets": [
+        {"name": "DATABASE_USER", "valueFrom": "arn:aws:secretsmanager:us-east-1:211125591589:secret:uis-go-dev/database/postgres-8oWYU6:username::"},
+        {"name": "DATABASE_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:211125591589:secret:uis-go-dev/database/postgres-8oWYU6:password::"},
+        {"name": "OPENAI_API_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:211125591589:secret:uis-go-dev/openai/api-key-BswLXF"},
+        {"name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:us-east-1:211125591589:secret:uis-go-dev/auth/jwt-BswLXF"},
+        {"name": "MAPS_API_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:211125591589:secret:uis-go-dev/maps/api-key-r8AAIY"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/uis-go-dev/backend",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "backend"
+        }
+      }
+    }
+  ]
+}
